@@ -8,7 +8,6 @@
   ******************************************************************************
   */
 /* USER CODE END Header */
-
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
@@ -17,14 +16,37 @@
 #include "relay_can.h"
 /* USER CODE END Includes */
 
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
 /* Private variables ---------------------------------------------------------*/
 CAN_HandleTypeDef hcan;
+
+/* USER CODE BEGIN PV */
+
+/* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_CAN_Init(void);
+/* USER CODE BEGIN PFP */
 
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan_inst)
 {
@@ -40,14 +62,32 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan_inst)
 }
 /* USER CODE END 0 */
 
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
 int main(void)
 {
+    /* USER CODE BEGIN 1 */
+
+    /* USER CODE END 1 */
+
     HAL_Init();
+
+    /* USER CODE BEGIN Init */
+
+    /* USER CODE END Init */
+
     SystemClock_Config();
+
+    /* USER CODE BEGIN SysInit */
+
+    /* USER CODE END SysInit */
 
     MX_GPIO_Init();
     MX_CAN_Init();
 
+    /* USER CODE BEGIN 2 */
     /* Mask 0xFFF8 checks STID[10:0], RTR, and IDE bits so only Std Data frames with ID 0x25 pass */
     CAN_FilterTypeDef sFilterConfig = {
         .FilterBank           = 0,
@@ -75,7 +115,10 @@ int main(void)
     }
 
     RelayCan_InitOutputs();
+    /* USER CODE END 2 */
 
+    /* Infinite loop */
+    /* USER CODE BEGIN WHILE */
     while (1)
     {
         if (RelayCan_ProcessPending())
@@ -92,7 +135,11 @@ int main(void)
             HAL_ResumeTick();
         }
         __enable_irq();
+        /* USER CODE END WHILE */
+
+        /* USER CODE BEGIN 3 */
     }
+    /* USER CODE END 3 */
 }
 
 /**
@@ -134,6 +181,13 @@ void SystemClock_Config(void)
   */
 static void MX_CAN_Init(void)
 {
+    /* USER CODE BEGIN CAN_Init 0 */
+
+    /* USER CODE END CAN_Init 0 */
+
+    /* USER CODE BEGIN CAN_Init 1 */
+
+    /* USER CODE END CAN_Init 1 */
     hcan.Instance = CAN1;
     hcan.Init.Prescaler = 9;
     hcan.Init.Mode = CAN_MODE_NORMAL;
@@ -150,33 +204,56 @@ static void MX_CAN_Init(void)
     {
         Error_Handler();
     }
+    /* USER CODE BEGIN CAN_Init 2 */
+
+    /* USER CODE END CAN_Init 2 */
 }
 
+/**
+  * @brief GPIO Initialization Function
+  * @retval None
+  */
 static void MX_GPIO_Init(void)
 {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    /* USER CODE BEGIN MX_GPIO_Init_1 */
+
+    /* USER CODE END MX_GPIO_Init_1 */
+
     __HAL_RCC_GPIOC_CLK_ENABLE();
     __HAL_RCC_GPIOA_CLK_ENABLE();
 
     HAL_GPIO_WritePin(GPIOC, PIN_LED, GPIO_PIN_RESET);
     HAL_GPIO_WritePin(GPIOA, PIN_FAR | PIN_STOP | PIN_SAG | PIN_SOL, GPIO_PIN_SET);
 
-    GPIO_InitTypeDef GPIO_InitStruct = {
-        .Mode  = GPIO_MODE_OUTPUT_PP,
-        .Pull  = GPIO_NOPULL,
-        .Speed = GPIO_SPEED_FREQ_LOW
-    };
-
     GPIO_InitStruct.Pin = PIN_LED;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
     GPIO_InitStruct.Pin = PIN_FAR | PIN_STOP | PIN_SAG | PIN_SOL;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    /* USER CODE BEGIN MX_GPIO_Init_2 */
+    /* Keep active-low relay outputs de-energized even if CubeMX regenerates RESET level */
+    HAL_GPIO_WritePin(GPIOA, PIN_FAR | PIN_STOP | PIN_SAG | PIN_SOL, GPIO_PIN_SET);
+    /* USER CODE END MX_GPIO_Init_2 */
 }
 
+/**
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
 void Error_Handler(void)
 {
+    /* USER CODE BEGIN Error_Handler_Debug */
     __disable_irq();
     while (1)
     {
     }
+    /* USER CODE END Error_Handler_Debug */
 }

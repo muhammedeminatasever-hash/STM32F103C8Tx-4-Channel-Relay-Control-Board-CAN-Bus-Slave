@@ -31,9 +31,9 @@ CAN-bus slave node built on `STM32F103C8T6` (Blue Pill) + `TJA1051` transceiver 
 - `Core/Inc/relay_can.h`, `Core/Src/relay_can.c` — Modular CAN relay command parser, fail-safe decoder, and atomic RX handoff
 - `Core/Src/main.c` — 72 MHz HSE clock, 250 kbps CAN1 + ABOM init, `0xFFF8` hardware filter, WFI sleep loop
 - `Core/Src/stm32f1xx_hal_msp.c` — Global MSP with SWD enabled (`NOJTAG`) and CAN1 GPIO/NVIC init
-- `STM_FAR_ROLE.ioc` — CubeMX project file
+- `STM_FAR_ROLE.ioc` — Synced CubeMX project file (`Serial Wire`, `HSE 8 MHz → 72 MHz`, `250 kbps CAN`, `ABOM`, `AutoRetransmission`)
 
-> **CubeMX Note:** If you regenerate code from `STM_FAR_ROLE.ioc`, first update these 3 settings in CubeMX so it does not overwrite the firmware fixes:
-> 1. `SYS → Debug → Serial Wire` (currently `No_Debug` in `.ioc`)
-> 2. `RCC → HSE → Crystal/Ceramic Resonator` + Clock Tree `72 MHz` (`APB1 = 36 MHz`)
-> 3. `CAN → Parameter Settings`: `Prescaler = 9`, `BS1 = 13 Times`, `BS2 = 2 Times`, `AutoBusOff = Enable`, `AutoRetransmission = Enable`
+## Verification Status
+
+- **Build:** v2 firmware full compile & link verified with `arm-none-eabi-gcc` (`-Wall -Wextra -Werror`); physical Blue Pill CAN bus test pending.
+- **CubeMX Note:** `.ioc` is synced with `Core/Src/main.c` `USER CODE` blocks. If regenerating `MX_GPIO_Init`, set `PA0–PA3` GPIO Output Level to `High` in CubeMX to avoid an active-low boot glitch.
