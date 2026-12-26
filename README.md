@@ -35,5 +35,5 @@ CAN-bus slave node built on `STM32F103C8T6` (Blue Pill) + `TJA1051` transceiver 
 
 ## Verification Status
 
-- **Build:** v2 firmware full compile & link verified with `arm-none-eabi-gcc` (`-Wall -Wextra -Werror`); physical Blue Pill CAN bus test pending.
-- **CubeMX Note:** `.ioc` is synced with `Core/Src/main.c` `USER CODE` blocks. If regenerating `MX_GPIO_Init`, set `PA0–PA3` GPIO Output Level to `High` in CubeMX to avoid an active-low boot glitch.
+- **Build:** v2 firmware full compile & link verified with `arm-none-eabi-gcc` (`-Wall -Wextra -Werror`).
+- **Hardware:** Physical Blue Pill CAN bus test completed and verified.
